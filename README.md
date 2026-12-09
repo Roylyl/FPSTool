@@ -4,7 +4,8 @@
 <p align="center">基于<a href="https://github.com/Read1dno/vesta">Vesta</a>的精简中文CS2叠加工具，提供画面标记、观战者名单和炸弹倒计时。</p>
 
 <p align="center">
-  <a href="CMakeLists.txt"><img src="https://img.shields.io/badge/version-1.0.0-345168?style=flat-square" alt="工程版本1.0.0"></a>
+  <a href="https://github.com/Roylyl/FPSTool/releases/latest"><img src="https://img.shields.io/github/v/release/Roylyl/FPSTool?style=flat-square&amp;display_name=tag&amp;color=345168" alt="GitHub最新正式版"></a>
+  <a href="https://github.com/Roylyl/FPSTool/releases"><img src="https://img.shields.io/github/downloads/Roylyl/FPSTool/total?style=flat-square&amp;color=536879" alt="GitHub发布附件累计下载次数"></a>
   <a href="#快速开始"><img src="https://img.shields.io/badge/Windows-x64-455564?style=flat-square" alt="适用于64位Windows"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache_2.0-52685b?style=flat-square" alt="Apache License 2.0"></a>
   <a href="https://github.com/Roylyl/FPSTool/issues"><img src="https://img.shields.io/github/issues/Roylyl/FPSTool?style=flat-square&amp;color=526073" alt="GitHub问题反馈"></a>
@@ -16,7 +17,7 @@
 
 ## 快速开始
 
-1. 准备`FPSTool-1.0.0.exe`。已有单文件版可以直接使用。自行编译的可执行文件在`build/bin/`，构建命令见下文。
+1. 从[1.0.0发布页](https://github.com/Roylyl/FPSTool/releases/tag/V1.0.0)的Assets中下载`FPSTool-1.0.0.exe`。自行编译的可执行文件位于`build/bin/`。
 2. 在64位Windows上启动CS2，等游戏进入主菜单后，再双击`FPSTool-1.0.0.exe`。
 3. 回到对局查看叠加内容。观战者面板显示当前人数和名单，炸弹安放后才会出现倒计时面板。程序没有单独的设置窗口，重复双击会保留已运行的实例。
 
