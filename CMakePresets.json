@@ -1,0 +1,65 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "msvc-base",
+      "hidden": true,
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64"
+    },
+    {
+      "name": "debug",
+      "displayName": "FPSTool Debug (console)",
+      "description": "Debug build with console and diagnostics",
+      "inherits": "msvc-base",
+      "binaryDir": "${sourceDir}/build/debug"
+    },
+    {
+      "name": "release",
+      "displayName": "FPSTool Release (clean)",
+      "description": "Optimized release build without the console module",
+      "inherits": "msvc-base",
+      "binaryDir": "${sourceDir}/build/release",
+      "cacheVariables": {
+        "VESTA_PERF_LOG": "OFF",
+        "VESTA_WINDOWED_PROFILE": "OFF",
+        "VESTA_WINDOWED_SESSION": "OFF",
+        "VESTA_OUTPUT_NAME": "FPSTool"
+      }
+    },
+    {
+      "name": "profile",
+      "displayName": "FPSTool optimized CPU profiling",
+      "inherits": "release",
+      "binaryDir": "${sourceDir}/build/profile",
+      "cacheVariables": {
+        "VESTA_PERF_LOG": "ON",
+        "VESTA_OUTPUT_NAME": "FPSTool-profile"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "debug",
+      "displayName": "Build FPSTool Debug",
+      "configurePreset": "debug",
+      "configuration": "Debug"
+    },
+    {
+      "name": "release",
+      "displayName": "Build FPSTool Release",
+      "configurePreset": "release",
+      "configuration": "Release"
+    },
+    {
+      "name": "profile",
+      "configurePreset": "profile",
+      "configuration": "Release"
+    }
+  ]
+}

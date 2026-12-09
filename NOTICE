@@ -1,0 +1,15 @@
+Vesta
+Copyright 2026 Read1dno
+
+This product includes software developed by the Vesta project.
+
+Third-party code and assets are distributed under their own licenses. Their
+copyright and attribution notices are retained in the relevant source files and
+summarized in THIRD_PARTY_NOTICES.md.
+
+FPSTool 1.0.0 is a simplified Chinese-language derivative of Vesta 1.2.5.
+Upstream repository: https://github.com/Read1dno/vesta
+Upstream base commit: 5a579ea
+FPSTool changes include Chinese localization, a reduced interface with
+two HUD panels, revised defaults and shortcuts, and removal of the aim,
+automatic trigger, and custom crosshair features.

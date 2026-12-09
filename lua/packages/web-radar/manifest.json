@@ -1,0 +1,9 @@
+{
+  "id": "vesta_web_radar",
+  "name": "FPSTool网页雷达",
+  "version": "1.0.0",
+  "author": "FPSTool",
+  "description": "通过本地服务器和临时隧道提供专用网页雷达，按需启用",
+  "api_version": 1,
+  "entry": "main.lua"
+}
