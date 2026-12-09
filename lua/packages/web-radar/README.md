@@ -35,7 +35,7 @@ private to the viewer and persist in the browser's local storage.
 
 Security and networking:
 
-- `FPSTool.exe` links no networking API; only this enabled package launches a
+- `FPSTool-1.0.0.exe` links no networking API; only this enabled package launches a
   helper;
 - the HTTP listener binds to `127.0.0.1` and every run generates a 192-bit URL
   token;

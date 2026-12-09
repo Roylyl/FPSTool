@@ -234,13 +234,17 @@ if(MSVC)
 endif()
 
 enable_language(RC)
+set(fpstool_binary_name "${VESTA_OUTPUT_NAME}")
+if(VESTA_OUTPUT_NAME STREQUAL PROJECT_NAME)
+    set(fpstool_binary_name "${PROJECT_NAME}-${PROJECT_VERSION}")
+endif()
 configure_file(src/resources/fpstool.rc.in generated/fpstool.rc @ONLY)
 add_executable(${PROJECT_NAME} ${fpstool_sources} "${CMAKE_CURRENT_BINARY_DIR}/generated/fpstool.rc")
 target_link_libraries(${PROJECT_NAME} PRIVATE vesta_diagnostics vesta_storage vesta_mesh_file)
 # The product is an ordinary user process: no elevation request, no UIAccess, no token changes.
 set(VESTA_MANIFEST_LEVEL "asInvoker")
 set(VESTA_MANIFEST_UIACCESS "false")
-set_target_properties(${PROJECT_NAME} PROPERTIES OUTPUT_NAME "${VESTA_OUTPUT_NAME}" PDB_NAME "${VESTA_OUTPUT_NAME}")
+set_target_properties(${PROJECT_NAME} PROPERTIES OUTPUT_NAME "${fpstool_binary_name}" PDB_NAME "${fpstool_binary_name}")
 
 target_precompile_headers(${PROJECT_NAME} PRIVATE <stdafx.hpp>)
 

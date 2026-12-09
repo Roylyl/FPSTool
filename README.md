@@ -16,8 +16,8 @@
 
 ## 快速开始
 
-1. 准备`FPSTool.exe`。已有单文件版可以直接使用。自行编译的可执行文件在`build/bin/`，构建命令见下文。
-2. 在64位Windows上启动CS2，等游戏进入主菜单后，再双击`FPSTool.exe`。
+1. 准备`FPSTool-1.0.0.exe`。已有单文件版可以直接使用。自行编译的可执行文件在`build/bin/`，构建命令见下文。
+2. 在64位Windows上启动CS2，等游戏进入主菜单后，再双击`FPSTool-1.0.0.exe`。
 3. 回到对局查看叠加内容。观战者面板显示当前人数和名单，炸弹安放后才会出现倒计时面板。程序没有单独的设置窗口，重复双击会保留已运行的实例。
 
 ## 快捷键
@@ -96,7 +96,7 @@ cmake --preset release
 cmake --build --preset release
 ```
 
-Release构建生成`build/bin/FPSTool.exe`。产品版本在[CMakeLists.txt](CMakeLists.txt)中定义，构建时会同步写入Windows文件属性。需要分发自定义布局时，修改[内置默认配置](configs/legit.cfg)后重新构建即可。
+Release构建生成`build/bin/FPSTool-1.0.0.exe`。产品版本在[CMakeLists.txt](CMakeLists.txt)中定义，构建时会同步写入Windows文件属性。需要分发自定义布局时，修改[内置默认配置](configs/legit.cfg)后重新构建即可。
 
 ## 启动排查
 
@@ -118,10 +118,10 @@ FPSTool沿用Vesta的Apache License 2.0。Vesta原作者为Read1dno，上游版�
 
 ## Windows代码签名与构建来源
 
-当前本地构建的`FPSTool.exe`版本为1.0.0，未使用Windows Authenticode代码签名证书，签名状态为`NotSigned`。如需检查手中的文件，可在EXE所在目录运行以下PowerShell命令，查看签名状态和签名者证书。
+当前本地构建的`FPSTool-1.0.0.exe`版本为1.0.0，未使用Windows Authenticode代码签名证书，签名状态为`NotSigned`。如需检查手中的文件，可在EXE所在目录运行以下PowerShell命令，查看签名状态和签名者证书。
 
 ```powershell
-Get-AuthenticodeSignature -LiteralPath .\FPSTool.exe |
+Get-AuthenticodeSignature -LiteralPath .\FPSTool-1.0.0.exe |
     Select-Object Status, SignerCertificate
 ```
 

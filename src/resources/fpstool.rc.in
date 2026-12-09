@@ -15,7 +15,7 @@ BEGIN
             VALUE "FileDescription", "FPSTool\0"
             VALUE "FileVersion", "@PROJECT_VERSION@\0"
             VALUE "InternalName", "FPSTool\0"
-            VALUE "OriginalFilename", "FPSTool.exe\0"
+            VALUE "OriginalFilename", "@fpstool_binary_name@.exe\0"
             VALUE "ProductName", "FPSTool\0"
             VALUE "ProductVersion", "@PROJECT_VERSION@\0"
         END

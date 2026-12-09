@@ -22,5 +22,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: FPSTool-windows-x64
-          path: build/bin/FPSTool.exe
+          path: build/bin/FPSTool-*.exe
           if-no-files-found: error
