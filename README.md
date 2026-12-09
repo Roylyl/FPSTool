@@ -1,26 +1,24 @@
-<p align="center"><img src="src/resources/fpstool.png" width="88" height="88" alt="FPSTool图标，银白色字母C与橙色枪械剪影"></p>
+<p align="center"><img src="src/resources/fpstool.png" width="112" alt="FPSTool，银白色字母C与橙色枪械剪影"></p>
+<h1 align="center">FPSTool</h1>
 
-# FPSTool
+<p align="center">基于<a href="https://github.com/Read1dno/vesta">Vesta</a>的精简中文CS2叠加工具，提供画面标记、观战者名单和炸弹倒计时。</p>
 
-[![版本](https://img.shields.io/badge/版本-1.0.0-345168?style=flat-square)](CMakeLists.txt) [![平台](https://img.shields.io/badge/Windows-x64-485565?style=flat-square)](#快速开始) [![许可](https://img.shields.io/badge/许可-Apache_2.0-58734a?style=flat-square)](LICENSE)
+<p align="center">
+  <a href="CMakeLists.txt"><img src="https://img.shields.io/badge/version-1.0.0-345168?style=flat-square" alt="工程版本1.0.0"></a>
+  <a href="#快速开始"><img src="https://img.shields.io/badge/Windows-x64-455564?style=flat-square" alt="适用于64位Windows"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache_2.0-52685b?style=flat-square" alt="Apache License 2.0"></a>
+  <a href="https://github.com/Roylyl/FPSTool/issues"><img src="https://img.shields.io/github/issues/Roylyl/FPSTool?style=flat-square&amp;color=526073" alt="GitHub问题反馈"></a>
+</p>
 
-FPSTool是基于开源项目Vesta开发的精简中文版，面向Windows上的CS2。它保留游戏画面标记、观战者名单和炸弹状态面板，双击一个EXE即可使用。上游仓库为[Read1dno/vesta](https://github.com/Read1dno/vesta)。
-
-[快速开始](#快速开始) · [快捷键](#快捷键) · [配置文件与日志](#配置文件与日志) · [从源码构建](#从源码构建) · [常见问题](#常见问题)
-
-## 与上游项目的关系
-
-FPSTool 1.0.0基于Vesta 1.2.5开发，对应上游提交`5a579ea`。游戏数据处理和图形叠加沿用上游实现。本项目将界面汉化，移除了自动瞄准、自动扳机和自定义准星，取消了设置主窗口与首次启动向导。常用显示设置已内置，日常操作只保留暂停、恢复和退出。
+<p align="center">
+  <a href="#快速开始">快速开始</a> · <a href="#游戏画面与悬浮面板">画面显示</a> · <a href="#配置文件与日志">配置与日志</a> · <a href="#从源码构建">源码构建</a> · <a href="https://github.com/Roylyl/FPSTool/releases">发布页</a>
+</p>
 
 ## 快速开始
 
-使用编译好的版本只需要一个`FPSTool.exe`。发布版本可在[项目发布页](https://github.com/Roylyl/FPSTool/releases)查看，自行构建的文件位于工程的`build/bin/`目录。
-
-1. 在64位Windows上启动CS2，等待游戏进入主菜单。
-2. 双击`FPSTool.exe`。程序直接运行，首次使用内置配置，后续启动自动读取本机保存的设置。
-3. 回到游戏。进入对局后，标记和面板会随游戏状态更新。启动时没有设置主窗口，也没有首次使用向导。
-
-已经运行时，再次双击EXE会保留现有实例。要结束这次运行，使用下方的退出快捷键。
+1. 准备`FPSTool.exe`。已有单文件版可以直接使用。自行编译的可执行文件在`build/bin/`，构建命令见下文。
+2. 在64位Windows上启动CS2，等游戏进入主菜单后，再双击`FPSTool.exe`。
+3. 回到对局查看叠加内容。观战者面板显示当前人数和名单，炸弹安放后才会出现倒计时面板。程序没有单独的设置窗口，重复双击会保留已运行的实例。
 
 ## 快捷键
 
@@ -33,6 +31,8 @@ FPSTool 1.0.0基于Vesta 1.2.5开发，对应上游提交`5a579ea`。游戏数�
 
 ## 游戏画面与悬浮面板
 
+以下是首次启动时的内置样式。已有个人配置的用户会看到自己保存的布局。
+
 | 显示内容 | 默认表现 |
 | --- | --- |
 | 玩家 | 显示白色名称、武器、生命条、护甲条、状态标签和骨骼。名称使用1.28倍缩放，人物外框默认关闭。 |
@@ -43,7 +43,7 @@ FPSTool 1.0.0基于Vesta 1.2.5开发，对应上游提交`5a579ea`。游戏数�
 
 ### 观战者名单
 
-标题左侧显示「观战者」，右侧显示人数。名单按行排列，人数为零时保留标题和计数。面板的位置与缩放随个人配置保存。
+人数显示在标题右侧，名称逐行排列。面板显示「观战者 0」时，表示名单为空。面板位置和缩放从个人配置读取。
 
 ### 炸弹状态
 
@@ -51,11 +51,11 @@ FPSTool 1.0.0基于Vesta 1.2.5开发，对应上游提交`5a579ea`。游戏数�
 
 ## 配置文件与日志
 
-下面三处位置分别用于修改内置默认值、备份个人设置和排查问题。第一处是仓库里的文件，可以直接点击。后两处位于运行FPSTool的电脑上，`%TEMP%`代表当前Windows用户的临时目录。目录名沿用上游的`vesta`，因此即使程序名是FPSTool，也要按下面的原路径打开。
+### 仓库里的默认配置
 
-### 查看工程默认配置
+[打开工程默认配置文件](configs/legit.cfg)。`configs/legit.cfg`中的颜色、字号和显示开关会在编译时写入EXE。如果已下载源码，用文本编辑器打开工程根目录下的这个文件即可查看。
 
-点击[configs/legit.cfg](configs/legit.cfg)即可在GitHub上查看默认颜色、名称字号、显示开关和面板布局。如果已经下载源码，也可以打开工程根目录下的`configs`文件夹，用文本编辑器查看`legit.cfg`。构建时，这个文件的内容会写入EXE。只使用编译版的用户可以跳过这一步。
+以下两处是本机路径。`%TEMP%`会由Windows展开为当前用户的临时目录。FPSTool沿用上游的`vesta`目录名，所以移动或重命名EXE后，程序仍能找到原来的配置和日志。
 
 ### 打开或备份本机配置
 
@@ -98,19 +98,17 @@ cmake --build --preset release
 
 Release构建生成`build/bin/FPSTool.exe`。产品版本在[CMakeLists.txt](CMakeLists.txt)中定义，构建时会同步写入Windows文件属性。需要分发自定义布局时，修改[内置默认配置](configs/legit.cfg)后重新构建即可。
 
-## 常见问题
+## 启动排查
 
-### 双击后没有出现主窗口，如何判断是否正常？
+| 遇到的情况 | 可以怎么做 |
+| --- | --- |
+| 提示CS2尚未运行或仍在加载 | 打开CS2并等它进入主菜单，再双击EXE。如果仍有提示，按上文步骤打开`journal.log`，查看启动时刻的记录。 |
+| 提示当前版本不支持此版本的CS2 | 记录游戏版本、FPSTool版本和完整提示文字，查看[发布页](https://github.com/Roylyl/FPSTool/releases)是否有适配版本。反馈时可以附上对应时间段的日志。 |
+| 编译了新默认配置，画面仍是旧布局 | 启动时会先载入内置配置，再读取`current.cfg`。要查看新的内置样式，按[配置迁移表](#升级换机与恢复默认值)中的步骤备份并恢复默认值。 |
 
-FPSTool直接叠加在游戏画面上。先确认CS2已进入主菜单，再启动工具并进入对局。若工具提示CS2仍在加载，等游戏加载完成后重新启动；若提示版本不兼容，请使用与当前CS2版本匹配的FPSTool。
+## 与上游项目的关系
 
-### 为什么要等炸弹安放后才能看到炸弹面板？
-
-炸弹面板显示的是当前包点、爆炸倒计时和拆弹进度，只有炸弹安放后才会出现。观战者名单独立显示。
-
-### 为什么重新编译后仍然显示旧布局？
-
-启动时，FPSTool先加载EXE中的默认配置，再读取本机的`current.cfg`。因此，改动工程里的`legit.cfg`并重新构建后，已保存的个人设置仍然优先。要查看新版本的内置布局，可按[恢复默认值的步骤](#升级换机与恢复默认值)暂时移开个人配置。
+FPSTool 1.0.0基于Vesta 1.2.5的提交`5a579ea`开发，沿用上游的游戏数据处理和图形叠加实现。本版使用简体中文，移除了自动瞄准、自动扳机、自定义准星、设置主窗口和首次启动向导。保留的显示功能通过内置配置启动，游戏键位继续由CS2管理。上游仓库为[Read1dno/vesta](https://github.com/Read1dno/vesta)。
 
 ## 开源许可与版权归属
 
